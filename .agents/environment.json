@@ -1,0 +1,9 @@
+{
+  "install": "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0; NVM_SH=\"${NVM_DIR:-/opt/nvm}/nvm.sh\"; [ -s \"$NVM_SH\" ] || NVM_SH=\"$HOME/.nvm/nvm.sh\"; if [ -s \"$NVM_SH\" ]; then . \"$NVM_SH\"; nvm install; NODE_DIR=\"$(dirname \"$(dirname \"$(nvm which current)\")\")\"; if [ -w /opt/nvm ]; then ln -sfn \"$NODE_DIR\" /opt/nvm/current; fi; nvm alias default \"$(nvm current)\"; fi; if [ -L /opt/nvm/current ] && [ -x /opt/nvm/current/bin/node ]; then NODE_BIN=\"/opt/nvm/current/bin\"; else NODE_BIN=\"$(dirname \"$(command -v node)\")\"; fi; if [ -f \"$HOME/.bashrc\" ]; then sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; EXPORT_LINE='export PATH=\"'\"$NODE_BIN\"':$PATH\"'; grep -qxF \"$EXPORT_LINE\" \"$HOME/.bashrc\" 2>/dev/null || echo \"$EXPORT_LINE\" >> \"$HOME/.bashrc\"; fi; export PATH=\"$NODE_BIN:$PATH\"; if [ \"$(pnpm -v 2>/dev/null || true)\" != \"10.14.0\" ]; then if command -v corepack >/dev/null 2>&1; then corepack enable && corepack prepare pnpm@10.14.0 --activate; else npm install -g pnpm@10.14.0; fi; fi; pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "pnpm dev"
+    }
+  ]
+}
